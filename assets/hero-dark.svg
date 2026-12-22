@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 840 440" width="840" height="440" role="img" aria-labelledby="t d">
-  <title id="t">Ehsan Fazli: 898 contributions in the last year, drawn as the Debian swirl</title>
+  <title id="t">Ehsan Fazli: 901 contributions in the last year, drawn as the Debian swirl</title>
   <desc id="d">Full-stack developer at Arka Systems, Tabriz, Iran. Languages: JavaScript, TypeScript, Python, Dart; Also: Rust, Swift, Kotlin, Go, C++; Web: React, Next.js, Tailwind CSS; Mobile: Flutter, React Native, SwiftUI; Linux: GTK 4, libadwaita, GNOME Shell; Boards: ESP32, Raspberry Pi. The swirl is made of one dot per day; the oldest week is at the tip of the tail and today is at the centre. Longest streak 83 days, 142 active days.</desc>
   <style>
     text { font: 13px ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace; fill: #ededf2; }
@@ -84,7 +84,7 @@
   <g class="d" style="animation-delay:1.94s"><circle class="l1" cx="192.2" cy="216.6" r="2.62"/><circle class="l1" cx="189.1" cy="222.6" r="2.62"/><circle class="l1" cx="186" cy="228.5" r="2.62"/><circle class="l1" cx="182.9" cy="234.5" r="2.62"/><circle class="l1" cx="179.8" cy="240.5" r="2.62"/><circle class="l1" cx="176.7" cy="246.5" r="2.62"/><circle class="l1" cx="173.6" cy="252.4" r="2.62"/></g>
   <g class="d" style="animation-delay:1.98s"><circle class="l2" cx="187.6" cy="212.4" r="2.41"/><circle class="l1" cx="183.6" cy="217.2" r="2.41"/><circle class="l1" cx="179.7" cy="221.9" r="2.41"/><circle class="l1" cx="175.8" cy="226.7" r="2.41"/><circle class="l1" cx="171.8" cy="231.5" r="2.41"/><circle class="l1" cx="167.9" cy="236.2" r="2.41"/><circle class="l1" cx="164" cy="241" r="2.41"/></g>
   <g class="d" style="animation-delay:2.01s"><circle class="l4" cx="183.3" cy="208.4" r="2.06"/><circle class="l4" cx="179.2" cy="211.7" r="2.06"/><circle class="l1" cx="175.1" cy="215" r="2.06"/></g>
-  <text class="cap" x="206" y="388" text-anchor="middle"><tspan class="k" font-weight="600">898</tspan> contributions in the last year</text>
+  <text class="cap" x="206" y="388" text-anchor="middle"><tspan class="k" font-weight="600">901</tspan> contributions in the last year</text>
   <text class="cap2" x="206" y="408" text-anchor="middle">one dot per day · a year ago at the tail, today at the centre</text>
   <text class="u" x="440" y="84" textLength="93.6" xml:space="preserve">ehsan@debian</text><text class="m" x="533.6" y="84" xml:space="preserve">:</text><text class="pa" x="541.4" y="84" xml:space="preserve">~</text><text class="m" x="549.2" y="84" xml:space="preserve">$</text>
   <text x="564.8" y="84" textLength="46.8" xml:space="preserve">whoami</text>
