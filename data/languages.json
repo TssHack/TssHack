@@ -1,0 +1,70 @@
+{
+  "username": "TssHack",
+  "counted": 173,
+  "languages": [
+    {
+      "name": "JavaScript",
+      "repos": 73
+    },
+    {
+      "name": "Python",
+      "repos": 41
+    },
+    {
+      "name": "HTML",
+      "repos": 20
+    },
+    {
+      "name": "TypeScript",
+      "repos": 8
+    },
+    {
+      "name": "CSS",
+      "repos": 7
+    },
+    {
+      "name": "Dart",
+      "repos": 7
+    },
+    {
+      "name": "PHP",
+      "repos": 6
+    },
+    {
+      "name": "C++",
+      "repos": 2
+    },
+    {
+      "name": "Kotlin",
+      "repos": 2
+    },
+    {
+      "name": "EJS",
+      "repos": 1
+    },
+    {
+      "name": "G-code",
+      "repos": 1
+    },
+    {
+      "name": "Go",
+      "repos": 1
+    },
+    {
+      "name": "Java",
+      "repos": 1
+    },
+    {
+      "name": "Rust",
+      "repos": 1
+    },
+    {
+      "name": "Shell",
+      "repos": 1
+    },
+    {
+      "name": "Swift",
+      "repos": 1
+    }
+  ]
+}
