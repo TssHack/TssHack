@@ -3,7 +3,7 @@
 //   node scripts/build_profile.mjs
 //
 // Inputs:  data/contributions.json  (written by fetch_contributions.py)
-//          scripts/media/           (Tux, project screenshots)
+//          scripts/media/           (project screenshots)
 //          data/languages.json      (refreshed here from the public GitHub API,
 //                                    the cached copy is used when offline)
 // No dependencies, Node 18+.
@@ -30,10 +30,7 @@ const PROFILE = {
   rows: [
     ["Languages", "JavaScript, TypeScript, Python, Dart"],
     ["Also", "Rust, Swift, Kotlin, Go, C++"],
-    ["Web", "React, Next.js, Tailwind CSS"],
-    ["Mobile", "Flutter, React Native, SwiftUI"],
-    ["Linux", "GTK 4, libadwaita, GNOME Shell"],
-    ["Boards", "ESP32, Raspberry Pi"],
+    ["Platforms", "Web, Android, iOS, Linux, ESP32"],
   ],
 };
 
@@ -121,15 +118,15 @@ const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 const ascii = (s) => /^[\x20-\x7e]*$/.test(s);
 const f1 = (n) => +n.toFixed(1);
 // Monospace text pinned to a fixed grid so it lines up in every fallback font.
-const mono = (x, y, s, cls = "") => {
-  const len = ascii(s) && s.length > 1 ? ` textLength="${f1(s.length * CW)}"` : "";
+const mono = (x, y, s, cls = "", cw = CW) => {
+  const len = ascii(s) && s.length > 1 ? ` textLength="${f1(s.length * cw)}"` : "";
   return `<text${cls ? ` class="${cls}"` : ""} x="${f1(x)}" y="${y}"${len} xml:space="preserve">${esc(s)}</text>`;
 };
 // "ehsan@debian:~$" in Debian's default bash colours. Returns [svg, x after it].
-function prompt(x, y) {
+function prompt(x, y, cw = CW) {
   const uh = `${PROFILE.user}@${PROFILE.host}`;
-  const svg = mono(x, y, uh, "u") + mono(x + uh.length * CW, y, ":", "m") + mono(x + (uh.length + 1) * CW, y, "~", "pa") + mono(x + (uh.length + 2) * CW, y, "$", "m");
-  return [svg, x + (uh.length + 4) * CW];
+  const svg = mono(x, y, uh, "u", cw) + mono(x + uh.length * cw, y, ":", "m", cw) + mono(x + (uh.length + 1) * cw, y, "~", "pa", cw) + mono(x + (uh.length + 2) * cw, y, "$", "m", cw);
+  return [svg, x + (uh.length + 4) * cw];
 }
 const panel = (W, H, t) => `<rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="16" fill="${t.bg}" stroke="${t.line}"/>`;
 const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
@@ -137,22 +134,20 @@ const utc = (s) => new Date(s + "T00:00:00Z");
 
 // ───────────────────────────────── hero ─────────────────────────────────
 //
-// The last year of contributions, bent into the Debian swirl: one dot per
-// day, seven days across the stroke, a week per step along it. The oldest
+// The last year of contributions, bent into the Debian swirl: one stroke per
+// day, seven days across the band, a week per step along it. The oldest
 // week sits at the tip of the tail and today is at the centre of the curl.
 
-const TUX = readFileSync(join(MEDIA, "tux.svg"), "utf8").trim().replace(/^<svg[^>]*>/, "").replace(/<\/svg>$/, "");
-
-function swirl(days, cx, cy) {
+function swirl(days, cx, cy, k = 1) {
   const firstDow = utc(days[0].date).getUTCDay();
   const ncols = Math.floor((days.length - 1 + firstDow) / 7) + 1;
 
   // Spiral r = R0 + K*a, a in [0, A]; a = 0 is the centre, a = A the tail tip.
-  const R0 = 45, K = 12.4, A = 1.22 * 2 * Math.PI, END = (62 * Math.PI) / 180;
-  // Stroke weight along the swirl (f = 0 centre, 1 tail): thin, heavy, thin.
-  const pitch = (f) => 5.2 + 5.2 * Math.pow(Math.sin(Math.PI * Math.pow(f, 0.72)), 0.85);
+  const R0 = 45 * k, K = 12.4 * k, A = 1.22 * 2 * Math.PI, END = (62 * Math.PI) / 180;
+  // Band weight along the swirl (f = 0 centre, 1 tail): thin, heavy, thin.
+  const pitch = (f) => k * (5.2 + 5.2 * Math.pow(Math.sin(Math.PI * Math.pow(Math.min(1, Math.max(0, f)), 0.72)), 0.85));
 
-  // Walk the spiral so that weeks sit closer together where the stroke is thin.
+  // Walk the spiral so that weeks sit closer together where the band is thin.
   const N = 2400, arc = [0];
   for (let i = 1; i <= N; i++) arc.push(arc[i - 1] + (R0 + K * ((i - 0.5) / N) * A) * (A / N));
   const S = arc[N], g = [0];
@@ -162,17 +157,32 @@ function swirl(days, cx, cy) {
     while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (g[mid] < target) lo = mid; else hi = mid; }
     return hi;
   };
+  const point = (i, row, w) => {
+    const a = (i / N) * A, ang = END + (A - a), r = R0 + K * a + (row - 3) * w;
+    return [cx + r * Math.cos(ang), cy + r * Math.sin(ang)];
+  };
 
+  // Week c is centred on mid[c]; edge[c] and edge[c + 1] bound it along the spiral.
+  const mid = Array.from({ length: ncols }, (_, c) => at(g[N] * (1 - c / (ncols - 1))));
+  const edge = [mid[0] + (mid[0] - mid[1]) / 2];
+  for (let c = 1; c < ncols; c++) edge.push((mid[c - 1] + mid[c]) / 2);
+  edge.push(Math.max(0, mid[ncols - 1] - (mid[ncols - 2] - mid[ncols - 1]) / 2));
+
+  const GAP = 1.7 * k;
   const cols = Array.from({ length: ncols }, () => []);
   days.forEach((d, i) => {
     const col = Math.floor((i + firstDow) / 7), row = (i + firstDow) % 7;
-    const idx = at(g[N] * (1 - col / (ncols - 1)));
-    const a = (idx / N) * A, w = pitch(arc[idx] / S);
-    const ang = END + (A - a);
-    const r = R0 + K * a + (row - 3) * w;
-    cols[col].push(`<circle class="l${d.level}" cx="${f1(cx + r * Math.cos(ang))}" cy="${f1(cy + r * Math.sin(ang))}" r="${(w * 0.39).toFixed(2)}"/>`);
+    const w = pitch(arc[mid[col]] / S), th = w * 0.6;
+    const [x1, y1] = point(edge[col], row, w), [x2, y2] = point(edge[col + 1], row, w);
+    const L = Math.hypot(x2 - x1, y2 - y1), inset = Math.min(0.49, (th + GAP) / 2 / L);
+    const ax = x1 + (x2 - x1) * inset, ay = y1 + (y2 - y1) * inset, bx = x2 - (x2 - x1) * inset, by = y2 - (y2 - y1) * inset;
+    cols[col].push(`<path class="l${d.level}" stroke-width="${th.toFixed(2)}" d="M${f1(ax)} ${f1(ay)}L${f1(bx)} ${f1(by)}"/>`);
   });
-  return cols.map((c, i) => `<g class="d" style="animation-delay:${(0.15 + (i / ncols) * 1.9).toFixed(2)}s">${c.join("")}</g>`).join("\n  ");
+  const [tx, ty] = point(N, 3, pitch(1));
+  return {
+    svg: `<g class="sw">\n  ${cols.map((c, i) => `<g class="d" style="animation-delay:${(0.15 + (i / ncols) * 1.9).toFixed(2)}s">${c.join("")}</g>`).join("\n  ")}\n  </g>`,
+    tail: [tx, ty],
+  };
 }
 
 function stats(days) {
@@ -182,33 +192,33 @@ function stats(days) {
   return { total, longest, active: days.filter((d) => d.count > 0).length };
 }
 
-function hero(t, data) {
-  const W = 840, H = 440, cx = 206, cy = 190;
-  const s = stats(data.days);
-  const total = s.total.toLocaleString("en-US");
-  const [p, cmdX] = prompt(440, 84);
-  const kx = 440, vx = 532;
-  const rows = PROFILE.rows
-    .map(([k, v], i) => `<g class="in" style="animation-delay:${(0.5 + i * 0.07).toFixed(2)}s">${mono(kx, 244 + i * 23, k, "k")}${mono(vx, 244 + i * 23, v)}</g>`)
-    .join("\n  ");
-  const tw = (72 * 216) / 256;
-  const desc = `${PROFILE.role}, ${PROFILE.place}. ${PROFILE.rows.map(([k, v]) => `${k}: ${v}`).join("; ")}.`;
+// A flat, three-colour Tux that takes its colours from the theme.
+function tux(x, y, h, t) {
+  const s = h / 72;
+  return `<g class="bob"><g transform="translate(${f1(x)} ${f1(y)}) scale(${s.toFixed(3)})">
+    <ellipse cx="20" cy="67" rx="11" ry="4.6" fill="${t.key}"/><ellipse cx="44" cy="67" rx="11" ry="4.6" fill="${t.key}"/>
+    <path d="M32 3C21.5 3 16.5 11.5 16.5 22c0 8.5-7 16-9 28.500C5.5 62.5 14 68 32 68s26.5-5.5 24.5-17.500c-2-12.5-9-20-9-28.500C47.5 11.5 42.5 3 32 3z" fill="${t.text}"/>
+    <path d="M32 31c-8 0-13.5 8-13.5 18.500S24 66 32 66s13.5-6 13.5-16.500S40 31 32 31z" fill="${t.bg}"/>
+    <ellipse cx="27" cy="17.5" rx="3.4" ry="4.4" fill="${t.bg}"/><ellipse cx="37" cy="17.5" rx="3.4" ry="4.4" fill="${t.bg}"/>
+    <circle cx="27.8" cy="18.5" r="1.5" fill="${t.text}"/><circle cx="36.2" cy="18.5" r="1.5" fill="${t.text}"/>
+    <path d="M25.5 25.500q6.5-4.5 13 0q-6.5 6.5-13 0z" fill="${t.key}"/>
+  </g></g>`;
+}
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-labelledby="t d">
-  <title id="t">${esc(PROFILE.name)}: ${total} contributions in the last year, drawn as the Debian swirl</title>
-  <desc id="d">${esc(desc)} The swirl is made of one dot per day; the oldest week is at the tip of the tail and today is at the centre. Longest streak ${plural(s.longest, "day")}, ${plural(s.active, "active day")}.</desc>
-  <style>
-    text { font: 13px ${MONO}; fill: ${t.text}; }
+function heroStyle(t, o) {
+  return `
+    text { font: ${o.mono}px ${MONO}; fill: ${t.text}; }
     .k { fill: ${t.key}; }
     .m { fill: ${t.muted}; }
     .u { fill: ${t.user}; font-weight: 600; }
     .pa { fill: ${t.path}; font-weight: 600; }
-    .name { font: 700 46px ${SANS}; letter-spacing: -.5px; fill: ${t.text}; }
-    .role { font: 16px ${SANS}; fill: ${t.text}; }
-    .sub { font: 14px ${SANS}; fill: ${t.muted}; }
-    .cap { font: 12px ${MONO}; fill: ${t.muted}; }
-    .cap2 { font: 11px ${MONO}; fill: ${t.faint}; }
-    .l0 { fill: ${t.heat[0]}; } .l1 { fill: ${t.heat[1]}; } .l2 { fill: ${t.heat[2]}; } .l3 { fill: ${t.heat[3]}; } .l4 { fill: ${t.heat[4]}; }
+    .name { font: 700 ${o.name}px ${SANS}; letter-spacing: -.8px; fill: ${t.text}; }
+    .role { font: ${o.role}px ${SANS}; fill: ${t.text}; }
+    .sub { font: ${o.sub}px ${SANS}; fill: ${t.muted}; }
+    .cap { font: ${o.cap}px ${MONO}; fill: ${t.muted}; }
+    .tag { font: ${o.tag}px ${MONO}; fill: ${t.faint}; }
+    .sw path { fill: none; stroke-linecap: round; }
+    .l0 { stroke: ${t.heat[0]}; } .l1 { stroke: ${t.heat[1]}; } .l2 { stroke: ${t.heat[2]}; } .l3 { stroke: ${t.heat[3]}; } .l4 { stroke: ${t.heat[4]}; }
     .d { animation: dot .5s ease-out both; }
     .in { animation: in .45s ease-out both; }
     .cursor { animation: blink 1.1s steps(1) infinite; }
@@ -219,75 +229,107 @@ function hero(t, data) {
     @keyframes blink { 50% { opacity: 0; } }
     @keyframes breathe { 0%, 100% { opacity: .6; } 50% { opacity: 1; } }
     @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
-    @media (prefers-reduced-motion: reduce) { .d, .in, .cursor, .glow, .bob { animation: none; } }
+    @media (prefers-reduced-motion: reduce) { .d, .in, .cursor, .glow, .bob { animation: none; } }`;
+}
+
+// Layouts: "wide" for desktop, "tall" for phones (served through <picture media>).
+const HERO = {
+  wide: {
+    W: 840, H: 440, cx: 206, cy: 196, k: 1, glow: 230, capY: 392, tx: 440, promptY: 128, nameY: 190, roleY: 224, subY: 248, ruleY: 268, rowY: 302, rowStep: 24, keyW: 92,
+    mono: 13, name: 52, role: 16.5, sub: 14, cap: 12, tag: 10, tux: [766, 356, 72],
+  },
+  tall: {
+    W: 480, H: 822, cx: 236, cy: 212, k: 1.22, glow: 300, capY: 452, tx: 34, promptY: 520, nameY: 594, roleY: 634, subY: 664, ruleY: 688, rowY: 728, rowStep: 28, keyW: 104,
+    mono: 15, name: 66, role: 22, sub: 18, cap: 14.5, tag: 12, tux: [392, 536, 62],
+  },
+};
+
+function hero(t, data, layout) {
+  const o = HERO[layout], cw = o.mono * 0.6;
+  const s = stats(data.days);
+  const total = s.total.toLocaleString("en-US");
+  const sw = swirl(data.days, o.cx, o.cy, o.k);
+  const [p, cmdX] = prompt(o.tx, o.promptY, cw);
+  const rows = PROFILE.rows
+    .map(([k, v], i) => `<g class="in" style="animation-delay:${(0.5 + i * 0.08).toFixed(2)}s">${mono(o.tx, o.rowY + i * o.rowStep, k, "k", cw)}${mono(o.tx + o.keyW, o.rowY + i * o.rowStep, v, "", cw)}</g>`)
+    .join("\n  ");
+  const desc = `${PROFILE.role}, ${PROFILE.place}. ${PROFILE.rows.map(([k, v]) => `${k}: ${v}`).join("; ")}.`;
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${o.W} ${o.H}" width="${o.W}" height="${o.H}" role="img" aria-labelledby="t d">
+  <title id="t">${esc(PROFILE.name)}: ${total} contributions in the last year, drawn as the Debian swirl</title>
+  <desc id="d">${esc(desc)} The swirl is made of one stroke per day; the oldest week is at the tip of the tail and today is at the centre. Longest streak ${plural(s.longest, "day")}, ${plural(s.active, "active day")}.</desc>
+  <style>${heroStyle(t, o)}
   </style>
   <defs>
     <radialGradient id="g"><stop stop-color="${t.glow}" stop-opacity="${t.glowOp}"/><stop offset="1" stop-color="${t.glow}" stop-opacity="0"/></radialGradient>
-    <clipPath id="c"><rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="15"/></clipPath>
+    <clipPath id="c"><rect x="1" y="1" width="${o.W - 2}" height="${o.H - 2}" rx="15"/></clipPath>
   </defs>
-  ${panel(W, H, t)}
-  <g clip-path="url(#c)"><circle class="glow" cx="${cx}" cy="${cy}" r="230" fill="url(#g)"/></g>
-  ${swirl(data.days, cx, cy)}
-  <text class="cap" x="${cx}" y="388" text-anchor="middle"><tspan class="k" font-weight="600">${total}</tspan> contributions in the last year</text>
-  <text class="cap2" x="${cx}" y="408" text-anchor="middle">one dot per day · a year ago at the tail, today at the centre</text>
+  ${panel(o.W, o.H, t)}
+  <g clip-path="url(#c)"><circle class="glow" cx="${o.cx}" cy="${o.cy}" r="${o.glow}" fill="url(#g)"/></g>
+  ${sw.svg}
+  <text class="tag" x="${o.cx}" y="${f1(o.cy + o.tag * 0.35)}" text-anchor="middle">today</text>
+  <text class="tag" x="${f1(sw.tail[0] + 14 * o.k)}" y="${f1(sw.tail[1] + 12 * o.k)}">a year ago</text>
+  <text class="cap" x="${o.cx}" y="${o.capY}" text-anchor="middle"><tspan class="k" font-weight="600">${total}</tspan> contributions, one stroke per day</text>
   ${p}
-  ${mono(cmdX, 84, "whoami")}
-  <rect class="cursor" x="${f1(cmdX + 6.5 * CW)}" y="72" width="7.8" height="15" fill="${t.muted}"/>
-  <text class="name in" x="438" y="140">${esc(PROFILE.name)}</text>
-  <text class="role in" style="animation-delay:.2s" x="440" y="172">${esc(PROFILE.role)}</text>
-  <text class="sub in" style="animation-delay:.3s" x="440" y="195">${esc(PROFILE.place)} · ${esc(PROFILE.site)}</text>
-  <rect class="in" style="animation-delay:.4s" x="440" y="214" width="36" height="2" rx="1" fill="${t.glow}"/>
+  ${mono(cmdX, o.promptY, "whoami", "", cw)}
+  <rect class="cursor" x="${f1(cmdX + 6.5 * cw)}" y="${f1(o.promptY - o.mono * 0.92)}" width="${f1(cw)}" height="${f1(o.mono * 1.15)}" fill="${t.muted}"/>
+  <text class="name in" x="${o.tx - 2}" y="${o.nameY}">${esc(PROFILE.name)}</text>
+  <text class="role in" style="animation-delay:.2s" x="${o.tx}" y="${o.roleY}">${esc(PROFILE.role)}</text>
+  <text class="sub in" style="animation-delay:.3s" x="${o.tx}" y="${o.subY}">${esc(PROFILE.place)} · ${esc(PROFILE.site)}</text>
+  <rect class="in" style="animation-delay:.4s" x="${o.tx}" y="${o.ruleY}" width="36" height="2" rx="1" fill="${t.glow}"/>
   ${rows}
-  <ellipse cx="${f1(770 + tw / 2)}" cy="${H - 12}" rx="${f1(tw * 0.42)}" ry="3.5" fill="#000" fill-opacity="${t.shadow}"/>
-  <g class="bob"><svg x="770" y="${H - 84}" width="${f1(tw)}" height="72" viewBox="0 0 216 256">${TUX}</svg></g>
+  ${tux(o.tux[0], o.tux[1], o.tux[2], t)}
 </svg>
 `;
 }
 
 // ────────────────────────────── languages ───────────────────────────────
 
-function languages(t, data) {
-  const W = 840, H = 132, X0 = 28, BW = W - 56;
+function languages(t, data, layout) {
+  const tall = layout === "tall";
+  const W = tall ? 480 : 840, H = tall ? 236 : 132, X0 = tall ? 26 : 28, BW = W - 2 * X0;
+  const fs = tall ? 15 : 13, cw = fs * 0.6, per = tall ? 4 : 8;
   const top = data.languages.slice(0, 7);
   const otherN = data.counted - top.reduce((a, l) => a + l.repos, 0);
   const segs = [...top.map((l) => ({ name: l.name, n: l.repos, c: LANG_COLOR[l.name] || t.other })), ...(otherN > 0 ? [{ name: "Other", n: otherN, c: t.other }] : [])];
-  const GAP = 3, usable = BW - GAP * (segs.length - 1);
+  const GAP = 3, usable = BW - GAP * (segs.length - 1), barY = tall ? 62 : 56, barH = tall ? 12 : 10;
   let x = X0;
   const bar = segs
     .map((s, i) => {
       const w = Math.max(4, (s.n / data.counted) * usable);
-      const r = `<rect class="seg" style="animation-delay:${(0.1 + i * 0.07).toFixed(2)}s" x="${f1(x)}" y="56" width="${f1(w)}" height="10" rx="5" fill="${s.c}"/>`;
+      const r = `<rect class="seg" style="animation-delay:${(0.1 + i * 0.07).toFixed(2)}s" x="${f1(x)}" y="${barY}" width="${f1(w)}" height="${barH}" rx="${barH / 2}" fill="${s.c}"/>`;
       x += w + GAP;
       return r;
     })
     .join("");
-  const step = BW / segs.length;
+  const step = BW / per, ly = tall ? 108 : 96, lstep = tall ? 54 : 0;
   const legend = segs
     .map((s, i) => {
-      const lx = X0 + i * step;
+      const lx = X0 + (i % per) * step, y = ly + Math.floor(i / per) * lstep;
       const pct = (s.n / data.counted) * 100;
-      return `<circle cx="${f1(lx + 4)}" cy="92" r="4" fill="${s.c}"/><text class="n" x="${f1(lx + 14)}" y="96">${esc(s.name)}</text><text class="p" x="${f1(lx + 14)}" y="113">${pct < 10 ? pct.toFixed(1) : Math.round(pct)}%</text>`;
+      return `<circle cx="${f1(lx + 4)}" cy="${y - 4}" r="4" fill="${s.c}"/><text class="n" x="${f1(lx + 14)}" y="${y}">${esc(s.name)}</text><text class="p" x="${f1(lx + 14)}" y="${y + (tall ? 20 : 17)}">${pct < 10 ? pct.toFixed(1) : Math.round(pct)}%</text>`;
     })
     .join("");
-  const [p, cmdX] = prompt(X0, 34);
+  const [p, cmdX] = prompt(X0, tall ? 38 : 34, cw);
+  const note = `primary language · ${data.counted} public repos`;
 
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-labelledby="t d">
   <title id="t">Languages across ${data.counted} public repositories</title>
   <desc id="d">${esc(data.languages.map((l) => `${l.name}: ${l.repos}`).join("; "))}</desc>
   <style>
-    text { font: 13px ${MONO}; fill: ${t.text}; }
+    text { font: ${fs}px ${MONO}; fill: ${t.text}; }
     .m { fill: ${t.muted}; } .u { fill: ${t.user}; font-weight: 600; } .pa { fill: ${t.path}; font-weight: 600; }
-    .n { font: 600 12.5px ${SANS}; fill: ${t.text}; }
-    .p { font: 12px ${MONO}; fill: ${t.muted}; }
-    .r { font: 12px ${MONO}; fill: ${t.faint}; }
+    .n { font: 600 ${tall ? 15 : 12.5}px ${SANS}; fill: ${t.text}; }
+    .p { font: ${tall ? 14 : 12}px ${MONO}; fill: ${t.muted}; }
+    .r { font: ${tall ? 13 : 12}px ${MONO}; fill: ${t.faint}; }
     .seg { transform-box: fill-box; transform-origin: left center; animation: grow .6s cubic-bezier(.2,.7,.2,1) both; }
     @keyframes grow { from { transform: scaleX(0); opacity: 0; } }
     @media (prefers-reduced-motion: reduce) { .seg { animation: none; } }
   </style>
   ${panel(W, H, t)}
   ${p}
-  ${mono(cmdX, 34, "ls ~/repos | sort-by language")}
-  <text class="r" x="${W - X0}" y="34" text-anchor="end">primary language · ${data.counted} public repos</text>
+  ${mono(cmdX, tall ? 38 : 34, tall ? "languages" : "ls ~/repos | sort-by language", "", cw)}
+  ${tall ? `<text class="r" x="${X0}" y="${H - 20}">${note}</text>` : `<text class="r" x="${W - X0}" y="34" text-anchor="end">${note}</text>`}
   ${bar}
   ${legend}
 </svg>
@@ -373,9 +415,11 @@ const langData = await refreshLanguages();
 
 let n = 0;
 for (const [name, t] of Object.entries(THEMES)) {
-  writeFileSync(join(OUT, `hero-${name}.svg`), hero(t, contributions));
-  writeFileSync(join(OUT, `languages-${name}.svg`), languages(t, langData));
+  writeFileSync(join(OUT, `hero-${name}.svg`), hero(t, contributions, "wide"));
+  writeFileSync(join(OUT, `hero-mobile-${name}.svg`), hero(t, contributions, "tall"));
+  writeFileSync(join(OUT, `languages-${name}.svg`), languages(t, langData, "wide"));
+  writeFileSync(join(OUT, `languages-mobile-${name}.svg`), languages(t, langData, "tall"));
   for (const p of PROJECTS) writeFileSync(join(OUT, `${p.id}-${name}.svg`), card(t, p));
-  n += 2 + PROJECTS.length;
+  n += 4 + PROJECTS.length;
 }
 console.log(`wrote ${n} files to assets/`);

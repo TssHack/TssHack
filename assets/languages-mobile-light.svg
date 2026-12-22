@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 236" width="480" height="236" role="img" aria-labelledby="t d">
+  <title id="t">Languages across 173 public repositories</title>
+  <desc id="d">JavaScript: 74; Python: 40; HTML: 20; TypeScript: 8; CSS: 7; Dart: 7; PHP: 6; C++: 2; Kotlin: 2; EJS: 1; G-code: 1; Go: 1; Java: 1; Rust: 1; Shell: 1; Swift: 1</desc>
+  <style>
+    text { font: 15px ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace; fill: #1a1a20; }
+    .m { fill: #666672; } .u { fill: #1a7f37; font-weight: 600; } .pa { fill: #0b62c4; font-weight: 600; }
+    .n { font: 600 15px -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Cantarell, Helvetica, Arial, sans-serif; fill: #1a1a20; }
+    .p { font: 14px ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace; fill: #666672; }
+    .r { font: 13px ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace; fill: #a2a2ae; }
+    .seg { transform-box: fill-box; transform-origin: left center; animation: grow .6s cubic-bezier(.2,.7,.2,1) both; }
+    @keyframes grow { from { transform: scaleX(0); opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .seg { animation: none; } }
+  </style>
+  <rect x=".5" y=".5" width="479" height="235" rx="16" fill="#ffffff" stroke="#e2e2e9"/>
+  <text class="u" x="26" y="38" textLength="108" xml:space="preserve">ehsan@debian</text><text class="m" x="134" y="38" xml:space="preserve">:</text><text class="pa" x="143" y="38" xml:space="preserve">~</text><text class="m" x="152" y="38" xml:space="preserve">$</text>
+  <text x="170" y="38" textLength="81" xml:space="preserve">languages</text>
+  <text class="r" x="26" y="216">primary language · 173 public repos</text>
+  <rect class="seg" style="animation-delay:0.10s" x="26" y="62" width="174.1" height="12" rx="6" fill="#f1e05a"/><rect class="seg" style="animation-delay:0.17s" x="203.1" y="62" width="94.1" height="12" rx="6" fill="#3572A5"/><rect class="seg" style="animation-delay:0.24s" x="300.2" y="62" width="47.1" height="12" rx="6" fill="#e34c26"/><rect class="seg" style="animation-delay:0.31s" x="350.2" y="62" width="18.8" height="12" rx="6" fill="#3178c6"/><rect class="seg" style="animation-delay:0.38s" x="372.1" y="62" width="16.5" height="12" rx="6" fill="#663399"/><rect class="seg" style="animation-delay:0.45s" x="391.5" y="62" width="16.5" height="12" rx="6" fill="#00B4AB"/><rect class="seg" style="animation-delay:0.52s" x="411" y="62" width="14.1" height="12" rx="6" fill="#4F5D95"/><rect class="seg" style="animation-delay:0.59s" x="428.1" y="62" width="25.9" height="12" rx="6" fill="#c2c2cc"/>
+  <circle cx="30" cy="104" r="4" fill="#f1e05a"/><text class="n" x="40" y="108">JavaScript</text><text class="p" x="40" y="128">43%</text><circle cx="137" cy="104" r="4" fill="#3572A5"/><text class="n" x="147" y="108">Python</text><text class="p" x="147" y="128">23%</text><circle cx="244" cy="104" r="4" fill="#e34c26"/><text class="n" x="254" y="108">HTML</text><text class="p" x="254" y="128">12%</text><circle cx="351" cy="104" r="4" fill="#3178c6"/><text class="n" x="361" y="108">TypeScript</text><text class="p" x="361" y="128">4.6%</text><circle cx="30" cy="158" r="4" fill="#663399"/><text class="n" x="40" y="162">CSS</text><text class="p" x="40" y="182">4.0%</text><circle cx="137" cy="158" r="4" fill="#00B4AB"/><text class="n" x="147" y="162">Dart</text><text class="p" x="147" y="182">4.0%</text><circle cx="244" cy="158" r="4" fill="#4F5D95"/><text class="n" x="254" y="162">PHP</text><text class="p" x="254" y="182">3.5%</text><circle cx="351" cy="158" r="4" fill="#c2c2cc"/><text class="n" x="361" y="162">Other</text><text class="p" x="361" y="182">6.4%</text>
+</svg>

@@ -1,8 +1,13 @@
 <a href="https://ehsanfazli.ir">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg"><img alt="Ehsan Fazli, full-stack developer at Arka Systems in Tabriz. A year of GitHub contributions drawn as the Debian swirl, one dot per day." src="./assets/hero-light.svg" width="100%"></picture>
+  <picture>
+    <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/hero-mobile-dark.svg">
+    <source media="(max-width: 640px)" srcset="./assets/hero-mobile-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg">
+    <img alt="Ehsan Fazli, full-stack developer at Arka Systems in Tabriz. A year of GitHub contributions drawn as the Debian swirl, one stroke per day." src="./assets/hero-light.svg" width="100%">
+  </picture>
 </a>
 
-The swirl above is my last year on GitHub: one dot per day, a year ago at the tip of the tail and today at the centre. It redraws itself every morning.
+The swirl above is my last year on GitHub: one stroke per day, a year ago at the tip of the tail and today at the centre. It redraws itself every morning.
 
 I build for the web, for phones, for the Linux desktop and for small boards like the ESP32 and the Raspberry Pi. Debian is where I’m most at home.
 
@@ -37,7 +42,12 @@ I build for the web, for phones, for the Linux desktop and for small boards like
 ## Languages
 
 <p>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/languages-dark.svg"><img alt="Primary language of my public repositories: mostly JavaScript and Python, then HTML, TypeScript, CSS, Dart and PHP" src="./assets/languages-light.svg" width="100%"></picture>
+  <picture>
+    <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/languages-mobile-dark.svg">
+    <source media="(max-width: 640px)" srcset="./assets/languages-mobile-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/languages-dark.svg">
+    <img alt="Primary language of my public repositories: mostly JavaScript and Python, then HTML, TypeScript, CSS, Dart and PHP" src="./assets/languages-light.svg" width="100%">
+  </picture>
 </p>
 
 <p align="center">
