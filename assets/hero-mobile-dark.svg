@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 822" width="480" height="822" role="img" aria-labelledby="t d">
-  <title id="t">Ehsan Fazli: 922 contributions in the last year, drawn as the Debian swirl</title>
-  <desc id="d">Full-stack developer at Arka Systems, Tabriz, Iran. Languages: JavaScript, TypeScript, Python, Dart; Also: Rust, Swift, Kotlin, Go, C++; Platforms: Web, Android, iOS, Linux, ESP32. The swirl is made of one stroke per day; the oldest week is at the tip of the tail and today is at the centre. Longest streak 83 days, 142 active days.</desc>
+  <title id="t">Ehsan Fazli: 945 contributions in the last year, drawn as the Debian swirl</title>
+  <desc id="d">Full-stack developer at Arka Systems, Tabriz, Iran. Languages: JavaScript, TypeScript, Python, Dart; Also: Rust, Swift, Kotlin, Go, C++; Platforms: Web, Android, iOS, Linux, ESP32. The swirl is made of one stroke per day; the oldest week is at the tip of the tail and today is at the centre. Longest streak 83 days, 143 active days.</desc>
   <style>
     text { font: 15px ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace; fill: #ededf2; }
     .k { fill: #ff6f9c; }
@@ -85,11 +85,11 @@
   <g class="d" style="animation-delay:1.91s"><path class="l1" stroke-width="5.26" d="M227.1 249.2L225.8 248.2"/><path class="l1" stroke-width="5.26" d="M225.6 258L222.7 256.2"/><path class="l1" stroke-width="5.26" d="M224.2 266.9L219.6 264.2"/><path class="l1" stroke-width="5.26" d="M222.8 275.7L216.5 272.3"/><path class="l1" stroke-width="5.26" d="M221.4 284.4L213.4 280.4"/><path class="l1" stroke-width="5.26" d="M220.1 293.2L210.3 288.5"/><path class="l1" stroke-width="5.26" d="M218.7 301.9L207.1 296.6"/></g>
   <g class="d" style="animation-delay:1.94s"><path class="l1" stroke-width="4.92" d="M219.9 245L219 243.8"/><path class="l1" stroke-width="4.92" d="M216.8 252.8L214.6 250.5"/><path class="l1" stroke-width="4.92" d="M213.7 260.5L210.2 257.3"/><path class="l1" stroke-width="4.92" d="M210.7 268.3L205.8 264"/><path class="l1" stroke-width="4.92" d="M207.6 276L201.3 270.8"/><path class="l1" stroke-width="4.92" d="M204.6 283.7L196.9 277.6"/><path class="l1" stroke-width="4.92" d="M201.6 291.4L192.4 284.4"/></g>
   <g class="d" style="animation-delay:1.98s"><path class="l2" stroke-width="4.52" d="M214.1 239.9L213.5 238.8"/><path class="l1" stroke-width="4.52" d="M209.7 246.3L208.3 244"/><path class="l1" stroke-width="4.52" d="M205.5 252.7L203.1 249.2"/><path class="l1" stroke-width="4.52" d="M201.2 259.1L197.8 254.4"/><path class="l1" stroke-width="4.52" d="M197 265.4L192.6 259.7"/><path class="l1" stroke-width="4.52" d="M192.8 271.7L187.3 264.9"/><path class="l1" stroke-width="4.52" d="M188.6 278.1L182 270.2"/></g>
-  <g class="d" style="animation-delay:2.01s"><path class="l4" stroke-width="3.86" d="M208.9 236.3L208.9 236.2"/><path class="l4" stroke-width="3.86" d="M204.2 240.6L204.1 240.5"/><path class="l1" stroke-width="3.86" d="M199.4 244.8L199.3 244.7"/></g>
+  <g class="d" style="animation-delay:2.01s"><path class="l4" stroke-width="3.86" d="M208.9 236.3L208.9 236.2"/><path class="l4" stroke-width="3.86" d="M204.2 240.6L204.1 240.5"/><path class="l2" stroke-width="3.86" d="M199.4 244.8L199.3 244.7"/><path class="l1" stroke-width="3.86" d="M194.6 249.1L194.5 249"/></g>
   </g>
   <text class="tag" x="236" y="216.2" text-anchor="middle">today</text>
   <text class="tag" x="333.3" y="377.5">a year ago</text>
-  <text class="cap" x="236" y="452" text-anchor="middle"><tspan class="k" font-weight="600">922</tspan> contributions, one stroke per day</text>
+  <text class="cap" x="236" y="452" text-anchor="middle"><tspan class="k" font-weight="600">945</tspan> contributions, one stroke per day</text>
   <text class="u" x="34" y="520" textLength="108" xml:space="preserve">ehsan@debian</text><text class="m" x="142" y="520" xml:space="preserve">:</text><text class="pa" x="151" y="520" xml:space="preserve">~</text><text class="m" x="160" y="520" xml:space="preserve">$</text>
   <text x="178" y="520" textLength="54" xml:space="preserve">whoami</text>
   <rect class="cursor" x="236.5" y="506.2" width="9" height="17.3" fill="#9292a0"/>
