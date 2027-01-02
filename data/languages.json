@@ -1,6 +1,6 @@
 {
   "username": "TssHack",
-  "counted": 173,
+  "counted": 174,
   "languages": [
     {
       "name": "JavaScript",
@@ -16,7 +16,7 @@
     },
     {
       "name": "TypeScript",
-      "repos": 8
+      "repos": 9
     },
     {
       "name": "CSS",
